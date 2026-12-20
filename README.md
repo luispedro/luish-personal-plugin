@@ -32,6 +32,8 @@ Most of it comes from my zsh configuration.
     directory of that name always wins);
   - `field N [FILE...]`, which prints the `N`th field of each line (`field NF`, the last);
   - `rename FILE`, which puts the file's name on the line to edit, then moves the file to the edited name.
+- **`extension.rhai`**: Tab completion for my own commands that no completion plugin knows, with std's engine:
+  `mergedirs` (its options, `--mode=merge|hash`, and directories as arguments).
 
 Machine-specific setup (conda, nvm, cargo, pixi, `PATH`) is not here: it stays in each machine's
 `~/.config/luish/rc.d/`, which runs after this plugin and can override what it sets.
@@ -70,8 +72,9 @@ A `path` source is used where it is, so changes take effect in the next shell, w
 
 ```text
 luish-personal-plugin/
-├── plugin.toml   # dependencies, options and aliases
-└── rc.lsh        # what plugin.toml can't hold (variables, functions); interactive shells only
+├── plugin.toml      # dependencies, options and aliases
+├── rc.lsh           # what plugin.toml can't hold (variables, functions); interactive shells only
+└── extension.rhai   # completers for my own commands (Rhai, with std's completion engine)
 ```
 
 Options go in `[options]` and key bindings in `[bindkey]` in `plugin.toml` (see luish's `docs/plugins.md`). Prefer
